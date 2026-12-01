@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: interviewiq
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start -- --port $PORT
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
